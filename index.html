@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Raghuwanshi Profiles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card {
+      perspective: 1000px;
+    }
+
+    .card-inner {
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      backface-visibility: hidden;
+      position: absolute;
+      inset: 0;
+      border-radius: 0.75rem;
+      /* match rounded-xl */
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 font-sans">
+  <div class="max-w-6xl mx-auto p-6">
+    <h1 class="text-3xl font-bold text-center mb-6 text-indigo-600">🔍 Raghuwanshi Matrimony Profiles</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <input id="searchName" type="text" placeholder="Search by name..." class="p-2 border rounded-lg shadow-sm w-full"
+        onkeyup="applyFilters()">
+
+      <select id="genderFilter" class="p-2 border rounded-lg shadow-sm" onchange="applyFilters()">
+        <option value="">All Genders</option>
+        <option value="Female">Female</option>
+        <option value="Male">Male</option>
+      </select>
+
+      <select id="ageFilter" class="p-2 border rounded-lg shadow-sm" onchange="applyFilters()">
+        <option value="">All Ages</option>
+        <option value="18-25">18-25</option>
+        <option value="21-27">21-27</option>
+        <option value="26-35">26-35</option>
+        <option value="36-45">36-45</option>
+        <option value="46+">46+</option>
+      </select>
+
+      <select id="cityFilter" class="p-2 border rounded-lg shadow-sm" onchange="applyFilters()">
+        <option value="">All Cities</option>
+        <option value="Achalpur">Achalpur</option>
+        <option value="Agar">Agar</option>
+        <option value="Ahmedabad">Ahmedabad</option>
+        <option value="Ahmednagar">Ahmednagar</option>
+        <option value="Akoda">Akoda</option>
+        <option value="Akot">Akot</option>
+        <option value="Amla">Amla</option>
+        <option value="Amravati">Amravati</option>
+        <option value="Aron">Aron</option>
+        <option value="Ashoknagar">Ashoknagar</option>
+        <option value="Badarwas">Badarwas</option>
+        <option value="Baraily">Baraily</option>
+        <option value="Barela">Barela</option>
+        <option value="Basoda">Basoda</option>
+        <option value="Bengaluru">Bengaluru</option>
+        <option value="Betma">Betma</option>
+        <option value="Betul">Betul</option>
+        <option value="Bhilwara">Bhilwara</option>
+        <option value="Bhopal">Bhopal</option>
+        <option value="Biaora">Biaora</option>
+        <option value="Buldhana">Buldhana</option>
+        <option value="Burhanpur">Burhanpur</option>
+        <option value="Chaurai Khas">Chaurai Khas</option>
+        <option value="Chhapra">Chhapra</option>
+        <option value="Chhindwara">Chhindwara</option>
+        <option value="Daryapur">Daryapur</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Deori">Deori</option>
+        <option value="Dewas">Dewas</option>
+        <option value="Dhar">Dhar</option>
+        <option value="Dhule">Dhule</option>
+        <option value="Dubai">Dubai</option>
+        <option value="Durg">Durg</option>
+        <option value="Gadarwara">Gadarwara</option>
+        <option value="Ganjbasoda">Ganjbasoda</option>
+        <option value="Guna">Guna</option>
+        <option value="Gwalior">Gwalior</option>
+        <option value="Harda">Harda</option>
+        <option value="Haridwar">Haridwar</option>
+        <option value="Hartford">Hartford</option>
+        <option value="Hoshangabad">Hoshangabad</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Indore">Indore</option>
+        <option value="Isagarh">Isagarh</option>
+        <option value="Itarsi">Itarsi</option>
+        <option value="Jabalpur">Jabalpur</option>
+        <option value="Jabalpur Cantonment">Jabalpur Cantonment</option>
+        <option value="Jabalpur G.C.F">Jabalpur G.C.F</option>
+        <option value="Jamnagar">Jamnagar</option>
+        <option value="Kanpur">Kanpur</option>
+        <option value="Kareli">Kareli</option>
+        <option value="Katni">Katni</option>
+        <option value="Khambhaliya">Khambhaliya</option>
+        <option value="Khamgaon">Khamgaon</option>
+        <option value="Khandwa">Khandwa</option>
+        <option value="Khargone">Khargone</option>
+        <option value="Khujner">Khujner</option>
+        <option value="Kolaras">Kolaras</option>
+        <option value="Kolkata">Kolkata</option>
+        <option value="Kota">Kota</option>
+        <option value="Lateri">Lateri</option>
+        <option value="Letterkenny">Letterkenny</option>
+        <option value="Lucknow">Lucknow</option>
+        <option value="Mahe">Mahe</option>
+        <option value="Maihar">Maihar</option>
+        <option value="Mandideep">Mandideep</option>
+        <option value="Mandla">Mandla</option>
+        <option value="Mangrul Pir">Mangrul Pir</option>
+        <option value="Mhow">Mhow</option>
+        <option value="Morbi">Morbi</option>
+        <option value="Multai">Multai</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Nagda">Nagda</option>
+        <option value="Nagpur">Nagpur</option>
+        <option value="Nandurbar">Nandurbar</option>
+        <option value="Narsingarh">Narsingarh</option>
+        <option value="Narsinghpur">Narsinghpur</option>
+        <option value="Nashik">Nashik</option>
+        <option value="Navsari">Navsari</option>
+        <option value="Nepa Nagar">Nepa Nagar</option>
+        <option value="New Delhi">New Delhi</option>
+        <option value="Panna">Panna</option>
+        <option value="Parasia">Parasia</option>
+        <option value="Patan">Patan</option>
+        <option value="Patna">Patna</option>
+        <option value="Pipariya">Pipariya</option>
+        <option value="Pithampur">Pithampur</option>
+        <option value="Pune">Pune</option>
+        <option value="Raipur">Raipur</option>
+        <option value="Raisen">Raisen</option>
+        <option value="Rajkot">Rajkot</option>
+        <option value="Ranipura">Ranipura</option>
+        <option value="Rehti">Rehti</option>
+        <option value="Rewa">Rewa</option>
+        <option value="Sagar">Sagar</option>
+        <option value="Saint Louis">Saint Louis</option>
+        <option value="Sangamner">Sangamner</option>
+        <option value="Sardarpur">Sardarpur</option>
+        <option value="Satna">Satna</option>
+        <option value="Sehore">Sehore</option>
+        <option value="Seoni">Seoni</option>
+        <option value="Seoni Malwa">Seoni Malwa</option>
+        <option value="Shahdol">Shahdol</option>
+        <option value="Shajapur">Shajapur</option>
+        <option value="Shivpuri">Shivpuri</option>
+        <option value="Sironj">Sironj</option>
+        <option value="Sohagpur">Sohagpur</option>
+        <option value="Sonbhadra">Sonbhadra</option>
+        <option value="Surat">Surat</option>
+        <option value="Thane">Thane</option>
+        <option value="Tonk">Tonk</option>
+        <option value="Udaipura">Udaipura</option>
+        <option value="Ujjain">Ujjain</option>
+        <option value="Umaria">Umaria</option>
+        <option value="Vadodara">Vadodara</option>
+        <option value="Varanasi">Varanasi</option>
+        <option value="Vasai">Vasai</option>
+        <option value="Vidisha">Vidisha</option>
+        <option value="Wankaner">Wankaner</option>
+        <option value="Washim">Washim</option>
+        <option value="Yavatmal">Yavatmal</option>
+        <option value="ar-Riyad">ar-Riyad</option>
+      </select>
+    </div>
+
+    <div id="profilesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      </div>
+
+    <div class="text-center mt-6">
+      <button id="loadMoreBtn" onclick="loadMoreProfiles()"
+        class="px-6 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition">
+        Load More
+      </button>
+    </div>
+  </div>
+
+  <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-4xl w-full mx-4 relative">
+      <button onclick="closeModal()"
+        class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl font-bold">&times;</button>
+      <div id="modalContent">
+        </div>
+    </div>
+  </div>
+
+  <script>
+    let profiles = [];
+    let filteredProfiles = [];
+    let currentIndex = 0;
+    const pageSize = 20;
+
+    // Load profiles from JSON file
+    async function loadProfiles() {
+      const res = await fetch("data.json");
+      profiles = await res.json();
+      filteredProfiles = profiles; // initially all
+      renderNextBatch();
+    }
+
+    function renderNextBatch() {
+      const container = document.getElementById("profilesContainer");
+      const slice = filteredProfiles.slice(currentIndex, currentIndex + pageSize);
+
+      slice.forEach(p => {
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'card bg-white shadow-md rounded-xl h-80 hover:shadow-lg transition cursor-pointer';
+        cardDiv.innerHTML = `
+          <div class="card-inner">
+            <div class="card-front p-4 flex flex-col items-center justify-center text-center">
+              <img src="https://raghuwanshirishtey.com:4010/public/uploads/${p.profile_picture_name}" 
+                   alt="Profile Picture" 
+                   class="w-40 h-40 object-cover rounded-full mx-auto mb-3 border">
+              <h2 class="text-lg font-semibold text-indigo-700">${p.first_name} ${p.last_name}</h2>
+              <p class="text-gray-600 text-sm">${p.gender} • ${p.marital_status}</p>
+              <p class="text-gray-500 text-xs">${p.city_name}, ${p.state_name}</p>
+              <p class="text-gray-700 mt-2 text-sm">Age: ${calculateAge(p.date_of_birth)}</p>
+            </div>
+  
+            <div class="card-back bg-indigo-50 p-4 flex flex-col justify-center text-sm text-gray-700">
+              <p><strong>City:</strong> ${p.city_name || '-'}</p>
+              <p><strong>Father's Occupation:</strong> ${p.fathers_occupation || '-'}</p>
+              <p><strong>Income:</strong> ${p.annual_income || '-'}</p>
+              <p><strong>Education:</strong> ${p.education || '-'}</p>
+              <p><strong>Gotra:</strong> ${p.gotra || '-'}</p>
+              <p><strong>Partner Pref:</strong> ${p.partner_preference || 'Not specified'}</p>
+            </div>
+          </div>
+        `;
+
+        // Add click listener to show the modal
+        cardDiv.addEventListener('click', () => showProfileDetails(p));
+        container.appendChild(cardDiv);
+      });
+
+      currentIndex += slice.length;
+
+      // Hide button if no more profiles
+      document.getElementById("loadMoreBtn").style.display =
+        currentIndex >= filteredProfiles.length ? "none" : "inline-block";
+    }
+
+    function calculateAge(dob) {
+      const birthDate = new Date(dob);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      return age;
+    }
+
+    function isAgeInRange(dob, filterValue) {
+      const age = calculateAge(dob);
+
+      // If your filter dropdown has ranges like "18-25", "26-30", etc.
+      if (filterValue.includes("-")) {
+        const [min, max] = filterValue.split("-").map(Number);
+        return age >= min && age <= max;
+      }
+
+      // If filter is a single number (e.g. "25"), match exact
+      return age == Number(filterValue);
+    }
+
+    function applyFilters() {
+      const name = document.getElementById("searchName").value.toLowerCase();
+      const gender = document.getElementById("genderFilter").value;
+      const ageFilterValue = document.getElementById("ageFilter").value;
+      const city = document.getElementById("cityFilter").value;
+
+      filteredProfiles = profiles.filter(p => {
+        const matchName = (p.first_name + " " + p.last_name).toLowerCase().includes(name);
+        const matchGender = gender ? p.gender.toLowerCase().includes(gender.toLowerCase()) : true;
+        const matchAge = ageFilterValue ? isAgeInRange(p.date_of_birth, ageFilterValue) : true;
+        const matchCity = city ? (p.city_name && p.city_name.toLowerCase() === city.toLowerCase()) : true;
+        return matchName && matchGender && matchAge && matchCity;
+      });
+
+      // reset list
+      document.getElementById("profilesContainer").innerHTML = "";
+      currentIndex = 0;
+      renderNextBatch();
+    }
+
+
+    function loadMoreProfiles() {
+      renderNextBatch();
+    }
+
+    // New functions for the modal
+    function showProfileDetails(p) {
+      const modal = document.getElementById('profileModal');
+      const modalContent = document.getElementById('modalContent');
+
+      // Populate the modal with a two-column layout
+      modalContent.innerHTML = `
+        <div class="flex flex-col md:flex-row md:space-x-8 items-center md:items-start text-center md:text-left">
+          <div class="flex-shrink-0 mb-6 md:mb-0">
+            <img src="https://raghuwanshirishtey.com:4010/public/uploads/${p.profile_picture_name}" 
+                 alt="Profile Picture" 
+                 class="w-100 h-100 rounded-2xl object-cover mx-auto">
+            <h2 class="text-2xl font-bold text-indigo-800 mt-4">${p.first_name} ${p.last_name}</h2>
+            <p class="text-gray-600 text-lg">${calculateAge(p.date_of_birth)} years, ${p.marital_status}</p>
+          </div>
+
+          <div class="w-full text-left space-y-2">
+            <p><strong>Date of Birth:</strong> ${new Date(p.date_of_birth).toLocaleDateString()}</p>
+            <p><strong>Time of Birth:</strong> ${p.time_of_birth || '-'}</p>
+            <p><strong>Place of Birth:</strong> ${p.place_of_birth || '-'}</p>
+            <p><strong>Education:</strong> ${p.education || '-'}</p>
+            <p><strong>Occupation:</strong> ${p.occupation || '-'}</p>
+            <p><strong>Annual Income:</strong> ${p.annual_income || '-'}</p>
+            <p><strong>Gotra:</strong> ${p.gotra || '-'}</p>
+            <p><strong>Father's Name:</strong> ${p.fathers_name || '-'}</p>
+            <p><strong>Father's Occupation:</strong> ${p.fathers_occupation || '-'}</p>
+            <p><strong>Mother's Name:</strong> ${p.mothers_name || '-'}</p>
+            <p><strong>Mother's Occupation:</strong> ${p.mothers_occupation || '-'}</p>
+            <p><strong>Siblings:</strong> ${p.siblings_count || '-'}</p>
+            <p><strong>Current Address:</strong> ${p.current_address || '-'}</p>
+            <p><strong>Partner Preference:</strong> ${p.partner_preference || 'Not specified'}</p>
+          </div>
+        </div>
+      `;
+
+      // Show the modal by removing the 'hidden' class
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('profileModal');
+      modal.classList.add('hidden');
+    }
+
+    // Load on page start
+    loadProfiles();
+  </script>
+</body>
+
+</html>
